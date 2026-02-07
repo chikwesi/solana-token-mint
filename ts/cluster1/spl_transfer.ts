@@ -11,6 +11,7 @@ const connection = new Connection("https://api.devnet.solana.com", commitment);
 
 // Mint address
 const mint = new PublicKey("EwnGvsaLBiexR17yUbNEKwCVZyu9LYWenPP5uxUV9cNt");
+const nftMintAddress = new PublicKey("3fat4QSagUtc4gW5kVywzmaJbgUKGeZrTCAB2K8eW8Hg");
 
 // Recipient address
 const to = new PublicKey("RKQhVTazwPkgaqnxWcvHQZDSK8A3HfdNWea4k2h8Xxo");
@@ -18,16 +19,18 @@ const to = new PublicKey("RKQhVTazwPkgaqnxWcvHQZDSK8A3HfdNWea4k2h8Xxo");
 (async () => {
     try {
         // Get the token account of the fromWallet address, and if it does not exist, create it
-        const fromAta = await getOrCreateAssociatedTokenAccount(connection, keypair, mint, keypair.publicKey);
+        const fromAta = await getOrCreateAssociatedTokenAccount(connection, keypair, nftMintAddress, keypair.publicKey);
 
         // Get the token account of the toWallet address, and if it does not exist, create it
-        const toAta = await getOrCreateAssociatedTokenAccount(connection, keypair, mint, to);
+        const toAta = await getOrCreateAssociatedTokenAccount(connection, keypair, nftMintAddress, to);
 
         // Transfer the new token to the "toTokenAccount" we just created
-        const transferTx = await transfer(connection, keypair, fromAta.address, toAta.address, keypair.publicKey, 1_000_000)
+        const transferTx = await transfer(connection, keypair, fromAta.address, toAta.address, keypair.publicKey, 1)
 
         console.log(`Transfer successful! Txid: ${transferTx}`);
     } catch (e) {
         console.error(`Oops, something went wrong: ${e}`)
     }
 })();
+
+//Transfer successful! Txid: 39iNds9rHtszg7oj2Q8UQk5VaZp6UKzAcV6RiQtVvaRUJ6tNiY5Nx7QiWtx1R88Sb7T8kNsZSonb84f2FLLXUAgw
