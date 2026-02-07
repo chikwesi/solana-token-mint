@@ -1,4 +1,4 @@
-# SPL TOKEN MINT
+# NFT MINT AND TRANSFER
 This programs mints KWZ rug tokens.
 
 ![alt text](image-1.png)
